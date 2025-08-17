@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Patient Registration - Homa Healthcare Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.error, textarea.error, select.error {
+            border-color: #e74c3c;
+            background: #fff5f5;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .error-alert {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .health-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .health-indicator.healthy {
+            background: #28a745;
+        }
+
+        .health-indicator.warning {
+            background: #ffc107;
+        }
+
+        .health-indicator.danger {
+            background: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .bmi-calculator {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .bmi-result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .bmi-normal { color: #28a745; }
+        .bmi-overweight { color: #ffc107; }
+        .bmi-obese { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Diabetes Patient Registration</h1>
+            <p>Homa Healthcare Center - Comprehensive Diabetes Management</p>
+        </div>
+
+        <div class="form-card">
+            <div class="info-box">
+                <strong>📋 Important:</strong> Please fill out all required fields marked with <span class="required">*</span>. 
+                Your information will be securely stored and used only for healthcare purposes.
+            </div>
+
+            <form id="patientForm">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h2>👤 Personal Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" required>
+                            <div class="error-message" id="name-error"></div>
+                        </div>
+                                                 <div class="form-group">
+                             <label for="phone">Mobile Number (10 digits) <span class="required">*</span></label>
+                             <input type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    required 
+                                    maxlength="10"
+                                    placeholder="9876543210"
+                                    pattern="[6-9][0-9]{9}">
+                             <div class="error-message" id="phone-error"></div>
+                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email">
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+                </div>
+
+                <!-- Health Information -->
+                <div class="form-section">
+                    <h2>💊 Health Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age (years)</label>
+                            <input type="number" id="age" name="age" min="1" max="120">
+                            <div class="error-message" id="age-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="hba1c">HbA1c (%)</label>
+                            <input type="number" id="hba1c" name="hba1c" min="3.0" max="20.0" step="0.1">
+                            <div class="error-message" id="hba1c-error"></div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" min="20" max="300" step="0.1">
+                            <div class="error-message" id="weight-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" name="height" min="100" max="250" step="0.1">
+                            <div class="error-message" id="height-error"></div>
+                        </div>
+                    </div>
+                    <div class="bmi-calculator" id="bmiCalculator" style="display: none;">
+                        <strong>📊 BMI Calculator:</strong>
+                        <div id="bmiResult" class="bmi-result"></div>
+                    </div>
+                </div>
+
+                <!-- Current Treatment -->
+                <div class="form-section">
+                    <h2>💊 Current Treatment</h2>
+                    <div class="form-group full-width">
+                        <label for="current_treatment">Current Diabetes Treatment/Medications</label>
+                        <textarea id="current_treatment" name="current_treatment" rows="4" 
+                                  placeholder="Please describe your current diabetes treatment, medications, or any other relevant information..."></textarea>
+                        <div class="error-message" id="current_treatment-error"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    📝 Submit Patient Information
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Submitting your information...</p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Thank you! Your information has been submitted successfully. 
+                Our healthcare team will contact you soon.
+            </div>
+
+            <div class="error-alert" id="errorAlert">
+                ❌ There was an error submitting your information. Please try again.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and submission
+        const form = document.getElementById('patientForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+        const successMessage = document.getElementById('successMessage');
+        const errorAlert = document.getElementById('errorAlert');
+
+        // BMI Calculator
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            
+            if (weight && height) {
+                const bmi = weight / Math.pow(height / 100, 2);
+                const bmiResult = document.getElementById('bmiResult');
+                const calculator = document.getElementById('bmiCalculator');
+                
+                let category, colorClass;
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                    colorClass = 'bmi-normal';
+                } else if (bmi < 25) {
+                    category = 'Normal weight';
+                    colorClass = 'bmi-normal';
+                } else if (bmi < 30) {
+                    category = 'Overweight';
+                    colorClass = 'bmi-overweight';
+                } else {
+                    category = 'Obese';
+                    colorClass = 'bmi-obese';
+                }
+                
+                bmiResult.innerHTML = `BMI: <span class="${colorClass}">${bmi.toFixed(1)} (${category})</span>`;
+                calculator.style.display = 'block';
+            }
+        }
+
+        // Add BMI calculation listeners
+        document.getElementById('weight').addEventListener('input', calculateBMI);
+        document.getElementById('height').addEventListener('input', calculateBMI);
+
+        // Form validation
+        function validateField(field, validationFn, errorMessage) {
+            const errorElement = document.getElementById(field.name + '-error');
+            const isValid = validationFn(field.value);
+            
+            if (!isValid && field.value) {
+                field.classList.add('error');
+                errorElement.textContent = errorMessage;
+                errorElement.classList.add('show');
+                return false;
+            } else {
+                field.classList.remove('error');
+                errorElement.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Validation functions
+        const validations = {
+            name: (value) => value.length >= 2 && value.length <= 100,
+            phone: (value) => /^[\+]?[1-9][\d]{0,15}$/.test(value.replace(/\s/g, '')),
+            email: (value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+            age: (value) => !value || (parseInt(value) >= 1 && parseInt(value) <= 120),
+            weight: (value) => !value || (parseFloat(value) >= 20 && parseFloat(value) <= 300),
+            height: (value) => !value || (parseFloat(value) >= 100 && parseFloat(value) <= 250),
+            hba1c: (value) => !value || (parseFloat(value) >= 3.0 && parseFloat(value) <= 20.0)
+        };
+
+        // Add validation listeners
+        Object.keys(validations).forEach(fieldName => {
+            const field = document.getElementById(fieldName);
+            if (field) {
+                field.addEventListener('blur', () => {
+                    validateField(field, validations[fieldName], `Invalid ${fieldName}`);
+                });
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorAlert.style.display = 'none';
+            
+            // Validate all fields
+            let isValid = true;
+            Object.keys(validations).forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                if (field && field.hasAttribute('required') && !field.value) {
+                    field.classList.add('error');
+                    const errorElement = document.getElementById(fieldName + '-error');
+                    errorElement.textContent = 'This field is required';
+                    errorElement.classList.add('show');
+                    isValid = false;
+                }
+            });
+            
+            if (!isValid) {
+                return;
+            }
+            
+            // Show loading
+            submitBtn.disabled = true;
+            loading.style.display = 'block';
+            
+            try {
+                // Collect form data
+                const formData = new FormData(form);
+                const patientData = {};
+                
+                for (let [key, value] of formData.entries()) {
+                    if (value.trim()) {
+                        patientData[key] = value.trim();
+                    }
+                }
+                
+                // Submit to server
+                const response = await fetch('/api/submit-patient', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(patientData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    document.getElementById('bmiCalculator').style.display = 'none';
+                } else {
+                    errorAlert.textContent = result.error || 'Submission failed';
+                    errorAlert.style.display = 'block';
+                }
+                
+            } catch (error) {
+                console.error('Submission error:', error);
+                errorAlert.textContent = 'Network error. Please check your connection and try again.';
+                errorAlert.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        });
+
+        // Simple phone number - just digits only
+        document.getElementById('phone').addEventListener('input', (e) => {
+            // Just keep digits only, remove everything else
+            let value = e.target.value.replace(/\D/g, '');
+            
+            // Limit to 10 digits max
+            if (value.length > 10) {
+                value = value.substring(0, 10);
+            }
+            
+            e.target.value = value;
+        });
+
+        // Update placeholder text
+        document.getElementById('phone').placeholder = "Enter 10-digit mobile number (e.g. 9876543210)";
+    </script>
+</body>
+</html>

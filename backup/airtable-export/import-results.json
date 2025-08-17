@@ -1,0 +1,54 @@
+{
+  "importedAt": "2025-08-17T08:58:02.459Z",
+  "results": {
+    "Patients": {
+      "success": false,
+      "imported": 0,
+      "skipped": 0,
+      "errors": [
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 100,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        },
+        {
+          "batch": 35,
+          "error": "Could not find the 'Email' column of 'Patients' in the schema cache"
+        }
+      ]
+    },
+    "Payments": {
+      "success": true,
+      "imported": 0,
+      "skipped": 0,
+      "errors": []
+    }
+  }
+}

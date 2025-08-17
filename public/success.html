@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Homa Healthcare Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .success-title {
+            color: #28a745;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .success-message {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .next-steps {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .step-list {
+            list-style: none;
+        }
+
+        .step-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-list li:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            background: #e8f4fd;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .contact-info h3 {
+            color: #17a2b8;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .btn.success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .success-title {
+                font-size: 1.5rem;
+            }
+
+            .success-message {
+                font-size: 1rem;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon pulse">
+            ✅
+        </div>
+
+        <h1 class="success-title">Registration Successful!</h1>
+        
+        <p class="success-message">
+            Thank you for registering with Homa Healthcare Center. Your information has been securely received and our healthcare team will contact you within 24 hours to schedule your consultation.
+        </p>
+
+        <div class="next-steps">
+            <h3>📋 What happens next?</h3>
+            <ul class="step-list">
+                <li>
+                    <span class="step-number">1</span>
+                    <span>Our team will review your information within 2-4 hours</span>
+                </li>
+                <li>
+                    <span class="step-number">2</span>
+                    <span>You'll receive a call or WhatsApp message to confirm your details</span>
+                </li>
+                <li>
+                    <span class="step-number">3</span>
+                    <span>We'll schedule your initial consultation at your convenience</span>
+                </li>
+                <li>
+                    <span class="step-number">4</span>
+                    <span>You'll receive personalized diabetes management recommendations</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="contact-info">
+            <h3>📞 Need immediate assistance?</h3>
+            <div class="contact-item">
+                <span class="contact-icon">📱</span>
+                <span>Call us: <strong>+91-98765-43210</strong></span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">💬</span>
+                <span>WhatsApp: <strong>+91-98765-43210</strong></span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">📧</span>
+                <span>Email: <strong>info@homahealthcare.com</strong></span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">🏥</span>
+                <span>Address: <strong>123 Healthcare Street, Medical District, City - 123456</strong></span>
+            </div>
+        </div>
+
+        <div style="margin: 30px 0;">
+            <a href="/" class="btn">🏠 Back to Home</a>
+            <a href="tel:+919876543210" class="btn success">📞 Call Now</a>
+            <a href="https://wa.me/919876543210" class="btn secondary">💬 WhatsApp</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Homa Healthcare Center</strong> - Your trusted partner in diabetes management</p>
+            <p>🕒 Operating Hours: Monday - Saturday, 9:00 AM - 7:00 PM</p>
+            <p>🔒 Your information is secure and confidential</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-redirect after 30 seconds
+        setTimeout(() => {
+            if (confirm('Would you like to return to the home page?')) {
+                window.location.href = '/';
+            }
+        }, 30000);
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate the success icon
+            const icon = document.querySelector('.success-icon');
+            icon.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+
+            // Add click tracking for analytics (placeholder)
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    console.log('Button clicked:', this.textContent);
+                    // Here you could add analytics tracking
+                });
+            });
+        });
+    </script>
+</body>
+</html>

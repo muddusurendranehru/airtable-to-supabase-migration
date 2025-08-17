@@ -1,0 +1,52 @@
+{
+  "name": "airtable-to-supabase-migration",
+  "version": "1.0.0",
+  "description": "Healthcare automation system migration from Airtable to Supabase",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node src/migration/migrate.js",
+    "test-migration": "jest tests/migration.test.js",
+    "export-airtable": "node src/migration/export-airtable.js",
+    "import-supabase": "node src/migration/import-supabase.js",
+    "test": "npm run test-migration",
+    "backup": "node src/utils/backup.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.4",
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "multer": "^1.4.5-lts.1",
+    "fs-extra": "^11.1.1",
+    "uuid": "^9.0.1",
+    "joi": "^17.11.0",
+    "chalk": "^4.1.2",
+    "progress": "^2.0.3",
+    "inquirer": "^8.2.6",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "airtable",
+    "supabase",
+    "migration",
+    "healthcare",
+    "automation",
+    "diabetes",
+    "patient-management"
+  ],
+  "author": "Homa Healthcare Center",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "backupId": "17719f65",
+  "timestamp": "2025-08-17T05-38-24-894Z",
+  "createdAt": "2025-08-17T05:38:24.912Z",
+  "version": "1.0.0",
+  "description": "Airtable to Supabase migration backup",
+  "files": [
+    {
+      "path": "config\\config.js",
+      "size": 1410,
+      "modified": "2025-08-17T02:46:20.121Z"
+    },
+    {
+      "path": "config\\package.json",
+      "size": 1395,
+      "modified": "2025-08-17T05:37:24.729Z"
+    },
+    {
+      "path": "config\\server.js",
+      "size": 2197,
+      "modified": "2025-08-17T02:49:41.571Z"
+    }
+  ],
+  "environment": {
+    "nodeVersion": "v22.17.1",
+    "platform": "win32",
+    "arch": "x64"
+  }
+}
